@@ -34,7 +34,7 @@ const projects = [
     accent: "#302b63",
     tags: ["AI/ML", "Health Tech", "Python"],
     github: "https://github.com/aryanchothe21/NeuroBreathe-AI",
-    live: null,
+    live: "https://neurobreath-ai.onrender.com/",
   },
 ];
 
