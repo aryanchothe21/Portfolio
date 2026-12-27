@@ -19,7 +19,6 @@ import {
   SiJavascript,
   SiMysql,
   SiPostgresql,
-  SiMaven,
   SiExpress,
   SiFastapi,
 } from "react-icons/si";
@@ -52,7 +51,7 @@ const categories = [
     skills: [
       { name: "Git", icon: FaGitAlt, color: "#F05032" },
       { name: "GitHub", icon: FaGithub, color: "#ffffff" },
-      { name: "Maven", icon: SiMaven, color: "#C71A36" },
+      { name: "Maven", icon: FaTools, color: "#C71A36" },
     ],
   },
   {
