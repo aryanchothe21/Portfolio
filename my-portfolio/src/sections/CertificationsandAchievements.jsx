@@ -22,10 +22,10 @@ const items = [
   {
     icon: FaCode,
     accent: "#302b63",
-    title: "150+ Problems Solved",
-    org: "GeeksforGeeks & HackerEarth",
+    title: "200+ Problems Solved",
+    org: "GeeksforGeeks & Leetcode",
     description:
-      "Solved 150+ coding problems combined across both platforms, strengthening core skills in Data Structures and Algorithms.",
+      "Solved 200+ coding problems combined across both platforms, strengthening core skills in Data Structures and Algorithms.",
   },
 ];
 

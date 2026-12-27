@@ -13,9 +13,9 @@ import {
 import { SiFiverr } from "react-icons/si";
 
 // TODO: replace with your real EmailJS credentials (from emailjs.com dashboard)
-const SERVICE_ID = "import.meta.env.VITE_SERVICE_ID";
-const TEMPLATE_ID = "import.meta.env.VITE_TEMPLATE_ID";
-const PUBLIC_KEY = "import.meta.env.VITE_PUBLIC_KEY";
+const SERVICE_ID = import.meta.env.VITE_SERVICE_ID;
+const TEMPLATE_ID = import.meta.env.VITE_TEMPLATE_ID;
+const PUBLIC_KEY = import.meta.env.VITE_PUBLIC_KEY;
 
 const services = [
   "Website Development",
@@ -46,29 +46,47 @@ export default function Contact() {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setStatus("sending");
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    emailjs
-      .send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        {
-          from_name: form.name,
-          from_email: form.email,
-          service: form.service,
-          budget: form.budget,
-          message: form.idea,
-        },
-        PUBLIC_KEY
-      )
-      .then(() => {
-        setStatus("success");
-        setForm({ name: "", email: "", service: services[0], budget: budgets[0], idea: "" });
-      })
-      .catch(() => setStatus("error"));
-  };
+  if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+    console.error("EmailJS environment variables are missing.");
+    setStatus("error");
+    return;
+  }
+
+  setStatus("sending");
+
+  try {
+    await emailjs.send(
+      SERVICE_ID,
+      TEMPLATE_ID,
+      {
+        from_name: form.name,
+        from_email: form.email,
+        service: form.service,
+        budget: form.budget,
+        message: form.idea,
+      },
+      PUBLIC_KEY
+    );
+
+    setStatus("success");
+
+    setForm({
+      name: "",
+      email: "",
+      service: services[0],
+      budget: budgets[0],
+      idea: "",
+    });
+  } catch (error) {
+    console.error("EmailJS error:", error);
+    setStatus("error");
+  }
+};
+
 
   const inputClasses =
     "w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-gray-500 outline-none focus:border-[#00bf8f]/60 focus:ring-2 focus:ring-[#00bf8f]/20 transition";
